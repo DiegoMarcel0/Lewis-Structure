@@ -16,7 +16,7 @@ A Flask component provides the visualization.
 
 1. Clone the repo
    ```sh
-   git clone https://github.com/???
+   git clone https://github.com/DiegoMarcel0/Lewis-Structure
    ```
 2. Create its enviroment & install dependencies
    ```sh
