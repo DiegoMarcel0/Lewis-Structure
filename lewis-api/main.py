@@ -12,3 +12,4 @@ app = FastAPI(
 def read_root():
     return {"message": "¡Hola! API funcionando correctamente"}
 
+
