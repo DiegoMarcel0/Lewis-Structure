@@ -1,7 +1,8 @@
 from fastapi import FastAPI
 
+
 app = FastAPI(
-    title="Lewis Structure API",
+    title="Lewis Structures API",
     version="0.1.0",
 )
 
