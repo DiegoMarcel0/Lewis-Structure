@@ -1,7 +1,7 @@
 import re
 from exceptions import BadMolecule, ModelLimitReached
 from models import Molecule
-from table.elements import ELEMENTS
+from data.elements import ELEMENTS
 
 def parse_molecule(formula: str, charge: int) -> Molecule:
         """

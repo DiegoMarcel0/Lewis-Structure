@@ -5,6 +5,8 @@ from typing import TypeAlias
 
 import networkx as nx
 
+from data.elements import ELEMENTS
+
 # Type alias for a tuple representing an atom and its count in a molecule
 AtomCount: TypeAlias = tuple[str, int]
 
@@ -34,7 +36,9 @@ class LewisStructure:
 
     graph: nx.Graph
     charge: int = 0
-    total_valence_electrons: int = 0
+    #central_element: str = ""
+
+    _next_node_id: int = field(default=0, init=False, repr=False)
 
     @property
     def atom_count(self) -> int:
@@ -43,3 +47,31 @@ class LewisStructure:
     @property
     def bond_count(self) -> int:
         return self.graph.number_of_edges()
+    
+    @property
+    def is_alone(self, atom_id):
+        return self.graph.degree(atom_id) != 0
+
+    @property
+    def has_lone_pairs(self, atom_id):
+        return self.graph.nodes[atom_id].get("lone_pairs")
+
+    def add_atom(self, element: str) -> None:
+        node_id = self._next_node_id
+        self._next_node_id += 1
+        attrs: dict[str, object] = {
+            "element": element,
+            "lone_pairs": ELEMENTS.get(element, {}).get("NumberofValence") or 0,
+        }
+        self.graph.add_node(node_id, **attrs)
+        #return node_id
+    
+    def add_bond(self, u:int, v: int, weight:int) -> None:
+        self.graph.nodes[u]["lone_pairs"] -= 1
+        self.graph.nodes[v]["lone_pairs"] -= 1
+        self.graph.add_edge(u, v, weight = weight)
+
+    def add_atoms(self, elements: list[(str, int)]) -> None:
+        for element, count in elements:
+            for _ in range(count):
+                self.add_atom(element)
