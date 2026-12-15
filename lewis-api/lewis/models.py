@@ -5,7 +5,7 @@ from typing import TypeAlias
 
 import networkx as nx
 
-from data.elements import ELEMENTS
+from lewis.data.elements import ELEMENTS
 
 # Type alias for a tuple representing an atom and its count in a molecule
 AtomCount: TypeAlias = tuple[str, int]
@@ -49,11 +49,11 @@ class LewisStructure:
         return self.graph.number_of_edges()
     
     @property
-    def is_alone(self, atom_id):
+    def is_alone(self, atom_id) -> bool:
         return self.graph.degree(atom_id) != 0
 
     @property
-    def has_lone_pairs(self, atom_id):
+    def has_lone_pairs(self, atom_id) -> bool:
         return self.graph.nodes[atom_id].get("lone_pairs")
 
     def add_atom(self, element: str) -> None:

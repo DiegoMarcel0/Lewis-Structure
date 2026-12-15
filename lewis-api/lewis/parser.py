@@ -1,7 +1,8 @@
 import re
-from exceptions import BadMolecule, ModelLimitReached
-from models import Molecule
-from data.elements import ELEMENTS
+
+from lewis.exceptions import BadMolecule, ModelLimitReached
+from lewis.models import Molecule
+from lewis.data.elements import ELEMENTS
 
 def parse_molecule(formula: str, charge: int) -> Molecule:
         """

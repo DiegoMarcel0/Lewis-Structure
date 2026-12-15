@@ -1,5 +1,5 @@
-from models import Molecule
-from data.elements import ELEMENTS
+from lewis.models import Molecule
+from lewis.data.elements import ELEMENTS
 
 def select_central_atom(molecule: Molecule) -> str:
     """
@@ -18,9 +18,4 @@ def select_central_atom(molecule: Molecule) -> str:
     central_element = sorted_atoms[0][0]
     if central_element == "H" and len(sorted_atoms)>1:
         central_element = sorted_atoms[1][0]
-    # For no repetitions
-    molecule.atoms = [
-            (symbol, count-1) if symbol == central_element else (symbol, count)
-            for symbol, count in molecule.atoms
-        ]
     return central_element
