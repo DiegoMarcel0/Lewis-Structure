@@ -8,6 +8,9 @@ def parse_molecule(formula: str, charge: int) -> Molecule:
         """
         Parse a chemical formula into a Molecule object.
         """
+        if not formula.isalnum():
+            raise BadMolecule
+        
         result = re.findall(r'[A-Z][a-z]*[0-9]*', formula)
         molecule = Molecule(atoms=[], charge=charge)
         try:
@@ -27,6 +30,8 @@ def validate_molecule(molecule: Molecule):
     """
     Validate a Molecule object to ensure it is chemically valid.
     """
+    if len(molecule.atoms) == 0:
+        raise BadMolecule
     for atom, _ in molecule.atoms:
         if atom not in ELEMENTS:
             raise BadMolecule(f"Invalid element: {atom}")
