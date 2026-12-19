@@ -1,7 +1,7 @@
 import pytest
 
 
-from lewis import parse_molecule, Molecule, ModelLimitReached
+from lewis import parse_molecule, Molecule, ModelLimitReached, BadMolecule
 
 
 @pytest.mark.parametrize(
@@ -39,11 +39,12 @@ def test_parse_preserves_atom_order_and_to_dict() -> None:
     [
         "",
         "   ",
-        "h2o",      # Minúscula inicial no válida como símbolo químico
-        "123",      # Sin elementos
-        "H2@",      # Caracteres inválidos
+        "h2o",      
+        "123",     
+        "H2@",     
     ],
 )
 def test_parse_invalid_formula_raises(invalid_formula: str) -> None:
-    with pytest.raises(ModelLimitReached):
-        parse_molecule(invalid_formula)
+    with pytest.raises(BadMolecule):
+        print(parse_molecule(invalid_formula, 0))
+
